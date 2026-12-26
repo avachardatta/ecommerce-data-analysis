@@ -34,7 +34,7 @@ Public "Online Retail" dataset (UCI Machine Learning Repository). Prices are in 
 
 1. **Define:** wrote the problem statement and questions above.
 2. **Collect:** loaded the raw CSV (541,909 rows) with Pandas.
-3. **Clean:** removed exact duplicate rows, rows with zero or negative price, and rows with no CustomerID (about 25% of rows, which cannot be used for customer analysis). Converted InvoiceDate to datetime. (The same InvoiceNo can appear on many rows, one per product, so a repeated invoice number is not a duplicate; only fully identical rows were dropped.) Result: 406,829 rows (`ecommerce-eda-project/data/cleaned_data1.csv`).
+3. **Clean:** removed exact duplicate rows, rows with zero or negative price, and rows with no CustomerID (about 25% of rows, which cannot be used for customer analysis). Converted InvoiceDate to datetime. (The same InvoiceNo can appear on many rows, one per product, so a repeated invoice number is not a duplicate; only fully identical rows were dropped.) Result: 401,564 rows (returns are kept in the file so the returns rate can be measured; sales-only analysis filters them out) (`ecommerce-eda-project/data/cleaned_data1.csv`).
 4. **Explore:** summary statistics, quantity distribution, outliers (bulk orders over 1,000 units).
 5. **Analyze:** revenue = Quantity × UnitPrice; grouped by month, product, country, day and hour.
 6. **Visualize:** monthly revenue line, top 10 products, top 10 countries (excluding UK), day × hour heatmap, quantity histogram.
@@ -44,15 +44,15 @@ Public "Online Retail" dataset (UCI Machine Learning Repository). Prices are in 
 
 | Metric | Value |
 | --- | --- |
-| Revenue | £8.91M |
-| Orders | 18,536 |
-| Customers | 4,339 |
-| Average order value (AOV) | £481 |
-| Returns | 6.9% of revenue |
+| Revenue | £8.89M |
+| Orders | 18,532 |
+| Customers | 4,338 |
+| Average order value (AOV) | £480 |
+| Returns | 6.8% of revenue |
 
 ## 5. Insights
 
-1. **Sep–Nov is the peak.** Revenue rises from £0.95M (Sep) to £1.04M (Oct) to £1.16M (Nov), about 2x a quiet month like Feb (£0.45M). These 3 months bring in £3.15M, **35% of the year**. (Dec 2011 only has data up to 9 Dec.)
+1. **Sep–Nov is the peak.** Revenue rises from £0.95M (Sep) to £1.04M (Oct) to £1.16M (Nov), about 2x a quiet month like Feb (£0.45M). These 3 months bring in £3.14M, **35% of the year**. (Dec 2011 only has data up to 9 Dec.)
 2. **A few products carry the business.** The top **20% of products (775 of 3,877) generate 79% of revenue**, a clear 80/20 (Pareto) pattern. Missing stock on these items costs the most.
 3. **The UK is 82% of revenue.** The next markets are small: Netherlands 3.2%, Ireland 3.0%, Germany 2.6%, France 2.3%.
 4. **Orders come in office hours.** 10 am–4 pm brings **77% of revenue**; there are no orders on Saturdays. This matches a shop that sells a lot to business buyers.
@@ -91,7 +91,7 @@ Sales nearly double in Sep–Nov (35% of yearly revenue), and 20% of products ma
 ecommerce-eda-project/
 ├── ecommerce_analysis.ipynb   # cleaning, analysis and charts
 ├── data/OnlineRetail.csv      # raw data as downloaded (541,909 rows, untouched)
-├── data/cleaned_data1.csv     # cleaned data (406,829 rows)
+├── data/cleaned_data1.csv     # cleaned data (401,564 rows)
 └── images/                    # charts used in this README
 ```
 
