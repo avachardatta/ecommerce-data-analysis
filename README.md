@@ -34,7 +34,7 @@ Public "Online Retail" dataset (UCI Machine Learning Repository). Prices are in 
 
 1. **Define:** wrote the problem statement and questions above.
 2. **Collect:** loaded the raw CSV (541,909 rows) with Pandas.
-3. **Clean:** removed exact duplicate rows, rows with zero or negative price, and rows with no CustomerID (about 25% of rows, which cannot be used for customer analysis). Converted InvoiceDate to datetime. Result: 406,829 rows (`data/cleaned_data1.csv`).
+3. **Clean:** removed exact duplicate rows, rows with zero or negative price, and rows with no CustomerID (about 25% of rows, which cannot be used for customer analysis). Converted InvoiceDate to datetime. Result: 406,829 rows (`ecommerce-eda-project/data/cleaned_data1.csv`).
 4. **Explore:** summary statistics, quantity distribution, outliers (bulk orders over 1,000 units).
 5. **Analyze:** revenue = Quantity × UnitPrice; grouped by month, product, country, day and hour.
 6. **Visualize:** monthly revenue line, top 10 products, top 10 countries (excluding UK), day × hour heatmap, quantity histogram.
